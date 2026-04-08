@@ -1,8 +1,29 @@
 [gd_scene format=3 uid="uid://bhgo1lxuqqs6l"]
 
 [ext_resource type="PackedScene" uid="uid://dxrn4anq6u1pn" path="res://table.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://b3ewuj8o72mij" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://c4mdirbfxuqd7" path="res://ball.tscn" id="2_e2o6t"]
 
 [node name="Game" type="Node2D" unique_id=547376033]
+z_index = 2
+script = ExtResource("1_feb5d")
+max_power = 2000.0
+power_speed = 800.0
+
+[node name="Cue" parent="." unique_id=753445513 instance=ExtResource("2_e2o6t")]
+position = Vector2(895, 434)
+is_cue_ball = true
+
+[node name="Ball" parent="." unique_id=122510497 instance=ExtResource("2_e2o6t")]
+position = Vector2(876, 489)
+
+[node name="Ball2" parent="." unique_id=828318001 instance=ExtResource("2_e2o6t")]
+position = Vector2(1111, 671)
+
+[node name="Ball3" parent="." unique_id=1762049537 instance=ExtResource("2_e2o6t")]
+position = Vector2(977, 570)
 
 [node name="Table" parent="." unique_id=1206720494 instance=ExtResource("1_80nbo")]
+z_index = -1
 position = Vector2(960, 540)
+metadata/_edit_lock_ = true

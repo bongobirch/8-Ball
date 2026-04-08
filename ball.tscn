@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c4mdirbfxuqd7"]
+
+[ext_resource type="Script" uid="uid://dm8xb1h28aex0" path="res://ball.gd" id="1_x8fbi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cbx31"]
+friction = 0.3
+bounce = 0.9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cbx31"]
+radius = 12.0
+
+[sub_resource type="Gradient" id="Gradient_x8fbi"]
+offsets = PackedFloat32Array(0.8433735, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_41u45"]
+gradient = SubResource("Gradient_x8fbi")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Ball" type="RigidBody2D" unique_id=753445513 groups=["balls"]]
+physics_material_override = SubResource("PhysicsMaterial_cbx31")
+gravity_scale = 0.0
+continuous_cd = 1
+linear_damp = 2.0
+angular_damp = 1.0
+script = ExtResource("1_x8fbi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1074046170]
+shape = SubResource("CircleShape2D_cbx31")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1527608714]
+z_index = 1
+texture = SubResource("GradientTexture2D_41u45")
