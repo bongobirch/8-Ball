@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dxrn4anq6u1pn"]
+
+[ext_resource type="Script" uid="uid://uhw5knngux2i" path="res://table.gd" id="1_jd0nb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1emcc"]
+size = Vector2(852.0003, 7.039)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jd0nb"]
+size = Vector2(4.519, 402.00006)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1emcc"]
+radius = 24.0
+
+[node name="Table" type="StaticBody2D" unique_id=1206720494]
+script = ExtResource("1_jd0nb")
+
+[node name="Felt" type="ColorRect" parent="." unique_id=485899349]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -225.0
+offset_right = 450.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105882354, 0.36862746, 0.1254902, 1)
+
+[node name="Rails" type="StaticBody2D" parent="." unique_id=376586411]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="TopWall" type="CollisionShape2D" parent="Rails" unique_id=218421444]
+position = Vector2(9.536743e-07, -228.5195)
+scale = Vector2(0.99999964, 0.9999999)
+shape = SubResource("RectangleShape2D_1emcc")
+
+[node name="TopVisual" type="ColorRect" parent="Rails" unique_id=798135389]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -426.0
+offset_top = -232.0
+offset_right = 426.0003
+offset_bottom = -224.961
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.30588236, 0.20392157, 0.18039216, 1)
+
+[node name="BottomWall" type="CollisionShape2D" parent="Rails" unique_id=789663011]
+position = Vector2(0, 228.52)
+scale = Vector2(0.99999964, 0.9999999)
+shape = SubResource("RectangleShape2D_1emcc")
+
+[node name="BottomVisual" type="ColorRect" parent="Rails" unique_id=1871571777]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -426.0
+offset_top = 225.0
+offset_right = 426.0003
+offset_bottom = 232.039
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.30588236, 0.20392157, 0.18039216, 1)
+
+[node name="LeftWall" type="CollisionShape2D" parent="Rails" unique_id=1344342135]
+position = Vector2(-452.25974, 2.861023e-06)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_jd0nb")
+
+[node name="LeftVisual" type="ColorRect" parent="Rails" unique_id=353769609]
+offset_left = -455.0
+offset_top = -201.0
+offset_right = -450.0
+offset_bottom = 201.0
+color = Color(0.30588236, 0.20392157, 0.18039216, 1)
+
+[node name="RightWall" type="CollisionShape2D" parent="Rails" unique_id=24857779]
+position = Vector2(452.26, 0)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_jd0nb")
+
+[node name="RightVisual" type="ColorRect" parent="Rails" unique_id=1722039897]
+offset_left = 450.0
+offset_top = -201.0
+offset_right = 455.0
+offset_bottom = 201.0
+color = Color(0.30588236, 0.20392157, 0.18039216, 1)
+
+[node name="Pockets" type="Node2D" parent="." unique_id=106383335]
+
+[node name="TopLeft" type="Area2D" parent="Pockets" unique_id=1517349047]
+position = Vector2(-450, -225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/TopLeft" unique_id=1425745420]
+shape = SubResource("CircleShape2D_1emcc")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pockets/TopLeft" unique_id=182478529]
+
+[node name="TopRight" type="Area2D" parent="Pockets" unique_id=351212388]
+position = Vector2(450, -225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/TopRight" unique_id=1112344900]
+shape = SubResource("CircleShape2D_1emcc")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="BottomLeft" type="Area2D" parent="Pockets" unique_id=293437853]
+position = Vector2(-450, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/BottomLeft" unique_id=1278004411]
+shape = SubResource("CircleShape2D_1emcc")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="BottomRight" type="Area2D" parent="Pockets" unique_id=1216231941]
+position = Vector2(450, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/BottomRight" unique_id=473692165]
+shape = SubResource("CircleShape2D_1emcc")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="TopCenter" type="Area2D" parent="Pockets" unique_id=330967465]
+position = Vector2(0, -225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/TopCenter" unique_id=114488843]
+shape = SubResource("CircleShape2D_1emcc")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="BottomCenter" type="Area2D" parent="Pockets" unique_id=484647068]
+position = Vector2(0, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/BottomCenter" unique_id=2138659084]
+shape = SubResource("CircleShape2D_1emcc")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[connection signal="area_entered" from="Pockets/TopLeft" to="." method="_on_pocket_body_entered"]
+[connection signal="area_entered" from="Pockets/TopRight" to="." method="_on_pocket_body_entered"]
+[connection signal="area_entered" from="Pockets/BottomLeft" to="." method="_on_pocket_body_entered"]
+[connection signal="area_entered" from="Pockets/BottomRight" to="." method="_on_pocket_body_entered"]
+[connection signal="area_entered" from="Pockets/TopCenter" to="." method="_on_pocket_body_entered"]
+[connection signal="area_entered" from="Pockets/BottomCenter" to="." method="_on_pocket_body_entered"]
